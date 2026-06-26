@@ -5,21 +5,11 @@
   "framework": "nextjs",
   "regions": ["iad1"],
   "env": {
-    "NEXT_PUBLIC_BASE_URL": {
-      "description": "Base URL for the application"
-    },
-    "JWT_SECRET": {
-      "description": "Secret key for JWT tokens (change in production)"
-    },
-    "STRIPE_PUBLIC_KEY": {
-      "description": "Stripe public API key"
-    },
-    "STRIPE_SECRET_KEY": {
-      "description": "Stripe secret API key"
-    },
-    "STRIPE_WEBHOOK_SECRET": {
-      "description": "Stripe webhook signing secret"
-    }
+    "NEXT_PUBLIC_BASE_URL": "",
+    "JWT_SECRET": "",
+    "STRIPE_PUBLIC_KEY": "",
+    "STRIPE_SECRET_KEY": "",
+    "STRIPE_WEBHOOK_SECRET": ""
   },
   "functions": {
     "app/api/**": {
