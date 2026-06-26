@@ -1,0 +1,55 @@
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  email TEXT UNIQUE,
+  passwordHash TEXT,
+  role TEXT DEFAULT 'user',
+  premium INTEGER DEFAULT 0,
+  createdAt TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS videos (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT,
+  creator TEXT,
+  url TEXT,
+  processedUrl TEXT,
+  thumbnail TEXT,
+  key TEXT,
+  contentType TEXT,
+  processed INTEGER DEFAULT 0,
+  views INTEGER DEFAULT 0,
+  createdAt TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS tips (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  creatorId TEXT,
+  amount REAL,
+  currency TEXT,
+  createdAt TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS reports (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  videoId INTEGER,
+  reason TEXT,
+  details TEXT,
+  createdAt TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS analytics (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  event TEXT,
+  payload TEXT,
+  createdAt TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS subscriptions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  creatorId TEXT,
+  subscriberId TEXT,
+  stripeCustomerId TEXT,
+  priceId TEXT,
+  status TEXT,
+  createdAt TEXT DEFAULT CURRENT_TIMESTAMP
+);
